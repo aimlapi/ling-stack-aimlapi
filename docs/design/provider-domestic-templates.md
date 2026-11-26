@@ -24,6 +24,8 @@ Ling model workbench now exposes first-class templates for the mainstream domest
 | Baichuan AI | `baichuan` | `Baichuan4-Turbo` | `https://api.baichuan-ai.com/v1` | `env:BAICHUAN_API_KEY` |
 | 01.AI Yi | `01ai` | `yi-lightning` | `https://api.lingyiwanwu.com/v1` | `env:YI_API_KEY` |
 
+The bundled list also includes the AI/ML API gateway template (`aimlapi`, default model `openai/gpt-5.4-mini`, `https://api.aimlapi.com/v1`, `env:AIMLAPI_API_KEY`). It uses the same OpenAI-compatible chat path with `chat` and `tool_call` capabilities and no forced reasoning; model IDs come from the account's `/models` list.
+
 Existing domestic and media templates remain: Doubao Ark, DeepSeek, MiniMax, GLM Zhipu, Seedream Image, Jimeng Image, and Seedance Video.
 
 ## Non-goals
