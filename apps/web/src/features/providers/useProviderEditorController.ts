@@ -27,6 +27,7 @@ import {
   selectProviderTemplateForSetupIntent,
   type ProviderSetupIntent,
 } from "./provider-workbench-view-models.js";
+import { selectFirstRunProviderTemplate } from "./provider-first-run-template.js";
 
 const customTemplateId = "custom-openai-compatible";
 
@@ -168,7 +169,11 @@ export function useProviderEditorController(input: {
     const nextTemplate = selectProviderTemplateForSetupIntent({
       templates: supplierTemplates,
       intent,
-      fallbackTemplate: providerFormToTemplate(customOpenAICompatibleForm),
+      fallbackTemplate: selectFirstRunProviderTemplate({
+        templates: supplierTemplates,
+        providerCount: input.providers.length,
+        fallbackTemplate: providerFormToTemplate(customOpenAICompatibleForm),
+      }),
     });
     input.onNew(nextTemplate);
     setSetupIntent(intent);

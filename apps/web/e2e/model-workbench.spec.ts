@@ -142,14 +142,15 @@ test("model workbench empty state offers beginner chat and generation setup path
   await page.getByRole("button", { name: "Add model" }).click();
   const editor = page.getByRole("dialog", { name: "New preset" });
   await expect(editor).toBeVisible();
-  await expect(editor.getByLabel("Model supplier")).toHaveValue("custom-openai-compatible");
+  await expect(editor.getByLabel("Model supplier")).toHaveValue("aimlapi");
+  await expect(editor.getByLabel("Model supplier")).toContainText("AI/ML API");
   await expect(editor.getByLabel("Model supplier")).toContainText("Custom");
   await expect(editor.getByLabel("Model supplier")).toContainText("Seedream Image");
   const supplierSearch = editor.getByLabel("Search suppliers");
   await supplierSearch.fill("Seedance");
   await expect(editor.getByLabel("Model supplier")).toContainText("Seedance Video");
-  await expect(editor.getByLabel("Model supplier")).toHaveValue("custom-openai-compatible");
-  await expect(editor.getByLabel("Model supplier")).toContainText("Custom");
+  await expect(editor.getByLabel("Model supplier")).toHaveValue("aimlapi");
+  await expect(editor.getByLabel("Model supplier")).toContainText("AI/ML API");
   await supplierSearch.fill("");
   await editor.getByLabel("Model supplier").selectOption("seedream-image");
   await expect(editor.getByLabel("Model supplier")).toHaveValue("seedream-image");
